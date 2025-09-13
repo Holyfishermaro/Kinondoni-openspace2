@@ -47,22 +47,6 @@ export class AuthService {
         ...(userData.street ? { street: userData.street } : {}),
       }
     });
-
-
-
-        // return this.apollo.mutate({
-        //   mutation: REGISTER_USER,
-        //   variables: {
-        //     password: userData.password,
-        //     passwordConfirm: userData.passwordConfirm,
-        //     username: userData.username,
-        //     sessionId: sessionId ? sessionId : null,
-        //     ...(userData.role ? { role: userData.role } : {}),
-        //     email: userData.email || null,
-        //     ...(userData.ward ? { ward: String(userData.ward.id) } : {}),
-        //     ...(userData.street ? { street: String(userData.street.id) } : {}),
-        //   }
-        // });
   }
 
   signinUser(username: string, password: string): Observable<any> {

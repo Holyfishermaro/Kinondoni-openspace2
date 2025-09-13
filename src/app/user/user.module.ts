@@ -36,6 +36,8 @@ import { ResetPasswordComponent } from './reset-password/reset-password.componen
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component';
 import { PasswordResetComponent } from './password-reset/password-reset.component';
 import { MyReportComponent } from './my-report/my-report.component';
+import { UserNotificationsComponent } from './user-notifications/user-notifications.component';
+import { NotificationComponent } from './notification/notification.component';
 
 @NgModule({
   declarations: [
@@ -52,7 +54,9 @@ import { MyReportComponent } from './my-report/my-report.component';
     ResetPasswordComponent,
     ForgotPasswordComponent,
     PasswordResetComponent,
-    MyReportComponent
+    MyReportComponent,
+    UserNotificationsComponent,
+    NotificationComponent
 
   ],
   imports: [

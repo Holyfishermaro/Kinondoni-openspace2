@@ -119,8 +119,7 @@ getAdminBookingsByDistrict(): Observable<any> {
   getAllMyHistoryBooking(): Observable<any> {
     return this.http.get(`${this.resetUrl}/api/v1/my-bookings`);
   }
-
-
+  
   replyToReport(reportId: number, message: string): Observable<any> {
     const token = localStorage.getItem('token');
     const headers = new HttpHeaders({ Authorization: `Bearer ${token}` });
