@@ -7,6 +7,7 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../service/auth.service';
 import { ProfileComponent } from '../profile/profile.component';
 import { MyReportComponent } from '../my-report/my-report.component';
+import { NotificationComponent } from '../notification/notification.component';
 
 @Component({
   selector: 'app-user-header',
@@ -40,6 +41,19 @@ export class UserHeaderComponent implements OnInit{
 
   openReport(): void {
     const dialogRef = this.dialog.open(MyReportComponent, {
+      width: '900px',
+      height: '500px',
+      panelClass: 'animated-dialog',
+      data: {}
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('Anonymous report closed')
+    });
+  }
+
+  openNotification(): void {
+    const dialogRef = this.dialog.open(NotificationComponent, {
       width: '900px',
       height: '500px',
       panelClass: 'animated-dialog',
