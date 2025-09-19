@@ -54,8 +54,8 @@ export class UserHeaderComponent implements OnInit{
 
   openNotification(): void {
     const dialogRef = this.dialog.open(NotificationComponent, {
-      width: '900px',
-      height: '500px',
+      // width: '900px',
+      // height: '500px',
       panelClass: 'animated-dialog',
       data: {}
     });

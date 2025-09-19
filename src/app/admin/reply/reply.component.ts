@@ -14,7 +14,7 @@ export class ReplyComponent {
   replyForm: FormGroup;
 
   constructor(
-    public dialogRef: MatDialogRef<ReplyComponent>, // <-- make public
+    public dialogRef: MatDialogRef<ReplyComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
     private reportService: BookingService,
     private fb: FormBuilder,

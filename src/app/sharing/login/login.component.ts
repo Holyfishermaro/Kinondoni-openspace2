@@ -95,10 +95,6 @@ OnSubmit() {
           this.router.navigate(['/executive']);
         } else if (response.user.isVillageChairman) {
           this.router.navigate(['/street']);
-          // window.location.href = 'http://localhost:5173';
-          // this.router.navigate(['/chair']);
-          // window.location.href = `http://localhost:5173?token=${response.user.token}`;
-          // window.location.href = `http://localhost:5173?token=$`
         } else {
           this.router.navigate(['/homepage']);
         }

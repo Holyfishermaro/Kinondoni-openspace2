@@ -8,6 +8,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { ToastrService } from 'ngx-toastr';
 import Swal from 'sweetalert2';
+import { WardReplayComponent } from '../ward-replay/ward-replay.component';
 
 @Component({
   selector: 'app-available-report',
@@ -93,12 +94,6 @@ loadForwardedReport() {
     const filterValue = (event.target as HTMLInputElement).value;
     this.dataSource.filter = filterValue.trim().toLowerCase();
   }
-
-  // viewReport(report: any): void {
-  //   this.dialog.open(AvailableBookingComponent, {
-  //     data: report,
-  //   });
-  // }
 
   closePopup(): void {
   this.showPopup = false;
@@ -218,14 +213,18 @@ private performForwardReport(forwardId: number, message: string = ''): void {
   });
 }
 
+  replyReport(report: any): void {
+  const dialogRef = this.dialog.open(WardReplayComponent, {
+    width: '400px',
+    data: { report }
+  });
 
-
-
-
-replyReport(report: any): void {
-  console.log('Reply to report:', report);
-  this.selectedReport = report;
-  this.showPopup = true;
+  dialogRef.afterClosed().subscribe(result => {
+    if (result) {
+      // refresh table if needed
+      this.loadForwardedReport();
+    }
+  });
 }
 
 

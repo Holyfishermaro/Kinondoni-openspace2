@@ -12,6 +12,7 @@ export class NotificationComponent implements OnInit{
   notifications: Notification[] = [];
   loading = true;
   error: string | null = null;
+  showNotifications = true;
 
   constructor(private notificationService: NotificationServiceService) {}
 
@@ -49,6 +50,10 @@ export class NotificationComponent implements OnInit{
       case 'pending': return 'Pending';
       default: return 'General';
     }
+  }
+
+  closeNotifications() {
+    this.showNotifications = false;
   }
 
 }

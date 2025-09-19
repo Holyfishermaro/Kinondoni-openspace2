@@ -186,25 +186,18 @@ viewReportDetails(report: any) {
 
   
 
-replyReport(row: any) {
+  replyReport(report: any): void {
   const dialogRef = this.dialog.open(ReplyDialogComponent, {
     width: '400px',
-    data: { reportId: row.report_id }
+    data: { report }
   });
 
   dialogRef.afterClosed().subscribe(result => {
     if (result) {
-      // The dialog already sent the reply, just show feedback
-      this.snackBar.open('Reply sent successfully!', 'Close', { duration: 3000 });
-
-      // Optionally refresh your report list
+      // refresh table if needed
       this.loadStreetReports();
     }
   });
 }
-
-
-
-
 
 }

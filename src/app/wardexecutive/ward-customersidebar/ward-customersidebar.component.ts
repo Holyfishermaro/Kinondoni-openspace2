@@ -20,7 +20,6 @@ export class WardCustomersidebarComponent {
     { icon: 'dashboard', label: 'Dashboard', route: 'ward-dashboard', color: 'rgb(100, 100, 177)' },
     { icon: 'supervisor_account', label: 'ChairPerson', route: 'manage-chair', color: 'rgb(100, 100, 177)' },
     { icon: 'report', label: 'Reports', route: 'available-report', color: 'rgb(100, 100, 177)' },
-    { icon: 'notifications', label: 'Notifications', route: '#', color: 'rgb(100, 100, 177)' },
     { icon: 'logout', label: 'Logout', color: 'rgb(100, 100, 177)' }
   ])
 

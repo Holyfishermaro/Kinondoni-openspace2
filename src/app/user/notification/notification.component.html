@@ -1,5 +1,7 @@
 <div class="notifications-container">
-  <h2 class="page-title">📩 Notifications</h2>
+  <!-- Close Button -->
+
+  <h2 class="page-title">Notifications</h2>
 
   <!-- Loading State -->
   <div *ngIf="loading" class="loading">
@@ -40,6 +42,6 @@
 
   <!-- Empty State -->
   <div *ngIf="!loading && !error && notifications.length === 0" class="empty">
-    <p>No notifications available ✅</p>
+    <p>No notifications available</p>
   </div>
 </div>

@@ -2,6 +2,8 @@ import { Component, Inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { OpenspaceService } from '../../service/openspace.service';
+import { BookingService } from '../../service/booking.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-reply-dialog',
@@ -13,34 +15,37 @@ export class ReplyDialogComponent {
   replyForm: FormGroup;
 
   constructor(
+    public dialogRef: MatDialogRef<ReplyDialogComponent>,
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private reportService: BookingService,
     private fb: FormBuilder,
-    private reportService: OpenspaceService,
-    private dialogRef: MatDialogRef<ReplyDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: { reportId: string }  // reportId from parent
+    private snackBar: MatSnackBar
   ) {
     this.replyForm = this.fb.group({
-      message: ['', [Validators.required, Validators.minLength(5)]]
+      message: ['', Validators.required]
     });
   }
 
-  sendReply() {
-    if (!this.replyForm.valid) return;
+  submitReply(): void {
+    if (this.replyForm.invalid) return;
 
     const message = this.replyForm.value.message;
+    const reportId = this.data.report?.id || this.data.report?.report_id;
+    // const reportId = this.data.report.id; // use numeric ID
 
-    // Call the service with reportId and message
-    this.reportService.replyToReport(this.data.reportId, message).subscribe({
-      next: (res) => {
-        console.log('Reply sent successfully:', res);
-        this.dialogRef.close(true); // close dialog and indicate success
+    this.reportService.replyToReport(reportId, message).subscribe({
+      next: () => {
+        this.snackBar.open('Reply sent successfully!', 'Close', { duration: 3000 });
+        this.dialogRef.close(true);
       },
       error: (err) => {
-        console.error('Error sending reply:', err);
+        console.error('Error sending reply', err);
+        this.snackBar.open('Failed to send reply', 'Close', { duration: 3000 });
       }
     });
   }
 
-  closeDialog() {
+  onCancel(): void {
     this.dialogRef.close();
   }
 }

@@ -17,7 +17,7 @@ const routes: Routes = [
         { path: 'ward-dashboard', component: WarddashboardComponent },
         { path: 'manage-chair', component: ManageChairComponent },
         { path: 'available-report', component: AvailableReportComponent },
-        { path: '', redirectTo: 'ward-bookings', pathMatch: 'full'}
+        { path: '', redirectTo: 'ward-dashboard', pathMatch: 'full'}
       ]
     },
 ];

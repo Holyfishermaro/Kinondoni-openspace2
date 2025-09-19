@@ -36,6 +36,7 @@ import { RegisterChairComponent } from './register-chair/register-chair.componen
 import { NotifyAllComponent } from './notify-all/notify-all.component';
 import { NotifySingleComponent } from './notify-single/notify-single.component';
 import { AvailableReportComponent } from './available-report/available-report.component';
+import { WardReplayComponent } from './ward-replay/ward-replay.component';
 
 @NgModule({
   declarations: [
@@ -50,6 +51,7 @@ import { AvailableReportComponent } from './available-report/available-report.co
     NotifyAllComponent,
     NotifySingleComponent,
     AvailableReportComponent,
+    WardReplayComponent,
   ],
   imports: [
     CommonModule,
