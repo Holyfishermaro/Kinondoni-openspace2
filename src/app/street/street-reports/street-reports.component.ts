@@ -49,7 +49,6 @@ import { ReplyDialogComponent } from '../reply-dialog/reply-dialog.component';
 export class StreetReportsComponent {
    dataSource = new MatTableDataSource<any>([]);
   displayedColumns: string[] = ['space_name', 'district', 'street', 'created_at', 'actions'];
-  // displayedColumns: string[] = ['space', 'username', 'contact', 'date', 'duration', 'purpose', 'district', 'file', 'actions'];
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
@@ -184,7 +183,7 @@ viewReportDetails(report: any) {
     });
   }
 
-  
+
 
   replyReport(report: any): void {
   const dialogRef = this.dialog.open(ReplyDialogComponent, {
