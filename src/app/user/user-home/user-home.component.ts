@@ -10,7 +10,7 @@ import { Subscription } from 'rxjs';
   selector: 'app-user-home',
   standalone: false,
   templateUrl: './user-home.component.html',
-  styleUrl: './user-home.component.scss'
+  styleUrls: ['./user-home.component.scss']
 })
 export class UserHomeComponent implements OnInit, OnDestroy {
   showPopup: boolean = false;
@@ -19,6 +19,10 @@ export class UserHomeComponent implements OnInit, OnDestroy {
   dialogRef: any;
   isDarkTheme: boolean = false;
   private themeSubscription: Subscription = new Subscription();
+
+  // ===== Language Switcher =====
+  showLanguageDropdown: boolean = false;
+  currentLanguage: string = 'en';
 
   constructor(
     private router: Router,
@@ -31,7 +35,6 @@ export class UserHomeComponent implements OnInit, OnDestroy {
     this.router.navigate(['/login']);
   }
 
-
   toggleMenu() {
     this.menuOpen = !this.menuOpen;
   }
@@ -42,13 +45,12 @@ export class UserHomeComponent implements OnInit, OnDestroy {
 
   navigateToCreateAccount() {
     this.showPopup = false;
-    this.router.navigate(['/register'])
-
+    this.router.navigate(['/register']);
   }
 
   navigateToLogin() {
     this.showPopup = false;
-    this.router.navigate(['/login'])
+    this.router.navigate(['/login']);
   }
 
   closePopup() {
@@ -58,53 +60,83 @@ export class UserHomeComponent implements OnInit, OnDestroy {
   continueAsAnonymous(): void {
     this.showPopup = false;
 
-    let sessionID = localStorage.getItem('session_id');
-    if (!sessionID) {
-      this.authservice.generateSessionId();
-      sessionID = localStorage.getItem('session_id');
-    }
-    if(sessionID) {
-      this.router.navigate(['/map-display'])
-    }
-    else {
-      console.error('Failed to create session ID');
+    // ✅ Safe access to localStorage
+    if (typeof window !== 'undefined' && window.localStorage) {
+      let sessionID = localStorage.getItem('session_id');
+      if (!sessionID) {
+        this.authservice.generateSessionId();
+        sessionID = localStorage.getItem('session_id');
+      }
+      if (sessionID) {
+        this.router.navigate(['/map-display']);
+      } else {
+        console.error('Failed to create session ID');
+      }
+    } else {
+      console.warn('localStorage is not available in this environment.');
     }
   }
 
   @ViewChild('chatbotContainer') chatbotContainer!: ElementRef;
 
-    openChat() {
-      if (this.chatbotContainer) {
-        this.chatbotContainer.nativeElement.style.display = 'block';
-        if ((window as any).eapps) {
-          (window as any).eapps.init();
-        }
+  openChat() {
+    if (this.chatbotContainer) {
+      this.chatbotContainer.nativeElement.style.display = 'block';
+      if ((window as any).eapps) {
+        (window as any).eapps.init();
       }
     }
+  }
 
-    openReportHistoryDialog() {
-      this.dialog.open(ViewHistoryComponent, {
-        width: '1200px',
-        height: '500px',
-        disableClose: false
-      });
+  openReportHistoryDialog() {
+    this.dialog.open(ViewHistoryComponent, {
+      width: '1200px',
+      height: '500px',
+      disableClose: false
+    });
+  }
+
+  ngOnInit(): void {
+    // ✅ Subscribe to theme changes
+    this.themeSubscription = this.themeService.isDarkTheme$.subscribe(
+      (isDark: boolean) => {
+        this.isDarkTheme = isDark;
+      }
+    );
+
+    // ✅ Safe check before accessing localStorage
+    if (typeof window !== 'undefined' && window.localStorage) {
+      const savedLang = localStorage.getItem('selectedLanguage');
+      if (savedLang) {
+        this.currentLanguage = savedLang;
+      }
+    }
+  }
+
+  ngOnDestroy(): void {
+    // ✅ Prevent memory leaks
+    this.themeSubscription.unsubscribe();
+  }
+
+  toggleTheme(): void {
+    this.themeService.toggleTheme();
+  }
+
+  // ===== Language Switcher Methods =====
+  toggleLanguageDropdown(): void {
+    this.showLanguageDropdown = !this.showLanguageDropdown;
+  }
+
+  changeLanguage(lang: string): void {
+    this.currentLanguage = lang;
+    this.showLanguageDropdown = false;
+
+    // ✅ Safe localStorage usage
+    if (typeof window !== 'undefined' && window.localStorage) {
+      localStorage.setItem('selectedLanguage', lang);
     }
 
-    ngOnInit(): void {
-      // Subscribe to theme changes
-      this.themeSubscription = this.themeService.isDarkTheme$.subscribe(
-        (isDark: boolean) => {
-          this.isDarkTheme = isDark;
-        }
-      );
-    }
-
-    ngOnDestroy(): void {
-      // Unsubscribe to prevent memory leaks
-      this.themeSubscription.unsubscribe();
-    }
-
-    toggleTheme(): void {
-      this.themeService.toggleTheme();
-    }
+    console.log(`Language changed to: ${lang}`);
+  }
 }
+

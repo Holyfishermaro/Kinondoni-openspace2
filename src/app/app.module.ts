@@ -1,6 +1,5 @@
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration, withEventReplay } from '@angular/platform-browser';
-
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
@@ -18,13 +17,11 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatNativeDateModule } from '@angular/material/core';
 import { ToastrModule } from 'ngx-toastr';
-import { MatSelectModule } from '@angular/material/select';  // Import MatSelectModule
+import { MatSelectModule } from '@angular/material/select';
 import { MatOptionModule } from '@angular/material/core';
 import { StoreModule } from '@ngrx/store';
-
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-
 import { openSpaceReducer } from './State/open-space.reducer';
 import { EffectsModule } from '@ngrx/effects';
 import { OpenspaceService } from './service/openspace.service';
@@ -44,12 +41,9 @@ import { MatTableModule } from '@angular/material/table';
 import { MatBadgeModule } from '@angular/material/badge';
 import { StreetModule } from './street/street.module';
 
-
 export function HttpLoaderFactory(http: HttpClient) {
   return new TranslateHttpLoader(http, './assets/i18n/', '.json');
-
 }
-
 
 @NgModule({
   declarations: [
@@ -63,13 +57,12 @@ export function HttpLoaderFactory(http: HttpClient) {
     AdminModule,
     StreetModule,
     SharingModule,
-    UserModule,
+    UserModule,          // <- regular module, includes UserHomeComponent
     WardexecutiveModule,
     BookingModule,
     HttpClientModule,
     GraphQLModule,
     ReactiveFormsModule,
-    MatProgressSpinnerModule,
     FormsModule,
     MatFormFieldModule,
     MatInputModule,
@@ -83,6 +76,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     MatPaginatorModule,
     MatTableModule,
     MatSortModule,
+    MatProgressSpinnerModule,
     ToastrModule.forRoot(),
     TranslateModule.forRoot({
       loader: {
@@ -92,6 +86,7 @@ export function HttpLoaderFactory(http: HttpClient) {
       },
     }),
     StoreModule.forRoot({ openSpace: openSpaceReducer }),
+    EffectsModule.forRoot([]),
   ],
   providers: [
     provideClientHydration(withEventReplay()),
@@ -105,7 +100,7 @@ export function HttpLoaderFactory(http: HttpClient) {
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }
   ],
   bootstrap: [AppComponent],
-  schemas: [ CUSTOM_ELEMENTS_SCHEMA ]
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class AppModule { }
 

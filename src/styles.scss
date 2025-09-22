@@ -1,19 +1,82 @@
-/* You can add global styles to this file, and also import other style files */
+/* styles.scss */
 
+/* ================================
+   Import Custom Angular Theme
+================================ */
 @use 'theme/custom-theme' as *;
 
+/* ===================================
+   Global CSS Variables (Theme Colors)
+=================================== */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --primary-color: lightseagreen;
+}
+
+body.dark-theme {
+  --bg-color: #121212;
+  --text-color: #ffffff;
+  --primary-color: #4CAF50;
+}
+
+/* ===================================
+   Global Styles
+=================================== */
 body {
   font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
   transition: background-color 0.3s ease, color 0.3s ease;
+
+  /* Resetting after Google Translate */
+  top: 0 !important;
+  position: static !important;
 }
 
-/* Dark Theme Styles */
-body.dark-theme {
-  background-color: #121212;
-  color: #ffffff;
+/* ===================================
+   Google Translate UI Hiding
+=================================== */
+
+/* Remove Google Translate banners and widgets */
+.goog-te-banner-frame.skiptranslate,
+body > .skiptranslate,
+iframe.goog-te-banner-frame.skiptranslate,
+.goog-te-gadget-icon,
+.goog-te-menu-value,
+.goog-te-menu-frame,
+.goog-te-combo {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  width: 0 !important;
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
 }
 
-/* Dark theme for Material components */
+/* ===================================
+   Angular Material Overrides
+=================================== */
+.mat-form-field {
+  width: 100%;
+}
+
+.mat-form-field-appearance-outline .mat-form-field-outline {
+  border-color: var(--primary-color) !important;
+}
+
+.mat-input-element {
+  font-size: 16px !important;
+  padding: 12px !important;
+  color: var(--text-color) !important;
+}
+
+.mat-form-field-label {
+  color: var(--primary-color) !important;
+}
+
 body.dark-theme .mat-toolbar {
   background-color: #1f1f1f !important;
   color: #ffffff !important;
@@ -24,14 +87,8 @@ body.dark-theme .mat-card {
   color: #ffffff !important;
 }
 
-body.dark-theme .mat-form-field {
-  color: #ffffff !important;
-}
-
-body.dark-theme .mat-form-field .mat-form-field-label {
-  color: #bbbbbb !important;
-}
-
+body.dark-theme .mat-form-field,
+body.dark-theme .mat-form-field-label,
 body.dark-theme .mat-input-element {
   color: #ffffff !important;
 }
@@ -40,17 +97,26 @@ body.dark-theme .mat-form-field-appearance-outline .mat-form-field-outline {
   border-color: #555555 !important;
 }
 
-body.dark-theme .mat-button {
-  color: #ffffff !important;
-}
-
+body.dark-theme .mat-button,
 body.dark-theme .mat-icon-button {
   color: #ffffff !important;
 }
 
-/* Dark theme for custom components */
+/* ===================================
+   Component Themes
+=================================== */
+.header {
+  background: linear-gradient(90deg, #e0f7fa, #00acc1);
+  color: var(--text-color);
+}
+
 body.dark-theme .header {
   background: linear-gradient(90deg, #2c2c54, #1e3a8a) !important;
+}
+
+.container {
+  background: linear-gradient(to right, #f0f0f0, #fafafa);
+  color: var(--text-color);
 }
 
 body.dark-theme .container {
@@ -58,19 +124,31 @@ body.dark-theme .container {
   color: #ffffff !important;
 }
 
-body.dark-theme .card {
+.card,
+.popup-card {
+  background-color: #ffffff;
+  color: var(--text-color);
+  border: 1px solid #ddd;
+}
+
+body.dark-theme .card,
+body.dark-theme .popup-card {
   background-color: #2d2d2d !important;
   color: #ffffff !important;
   border: 1px solid #444444;
 }
 
-body.dark-theme .popup-card {
-  background-color: #2d2d2d !important;
-  color: #ffffff !important;
+.close-btn {
+  color: var(--text-color);
 }
 
 body.dark-theme .close-btn {
   color: #ffffff !important;
+}
+
+.anonymous {
+  background-color: #eeeeee;
+  color: var(--text-color);
 }
 
 body.dark-theme .anonymous {
@@ -82,12 +160,13 @@ body.dark-theme .anonymous:hover {
   background-color: #555555 !important;
 }
 
-/* Theme toggle button styles */
+/* ===================================
+   Theme Toggle Button
+=================================== */
 .theme-toggle {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 1000;
+ .theme-toggle {
+  position: relative; /* ✅ Keep it inside the header */
+  margin-left: 15px;  /* ✅ Space between title and button */
   background-color: rgba(255, 255, 255, 0.9);
   border: none;
   border-radius: 50%;
@@ -99,6 +178,8 @@ body.dark-theme .anonymous:hover {
   cursor: pointer;
   transition: all 0.3s ease;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
 }
 
 .theme-toggle:hover {
@@ -121,29 +202,9 @@ body.dark-theme .theme-toggle:hover {
   height: 24px;
 }
 
-// @import '@angular/material/prebuilt-themes/indigo-pink.css';
-
-
-mat-form-field {
-  width: 100%;
-}
-
-.mat-form-field-appearance-outline .mat-form-field-outline {
-  border-color: lightseagreen !important;
-}
-
-.mat-input-element {
-  font-size: 16px !important;
-  padding: 12px !important;
-  color: #333 !important;
-}
-
-.mat-form-field-label {
-  color: lightseagreen !important;
-}
-
-/* Global Styles to target mat-form-field input in all components */
-/* Global styles for all mat-form-field inputs */
+/* ===================================
+   Form Validation Colors
+=================================== */
 .mat-form-field.custom-input input.ng-touched.ng-valid {
   color: green !important;
 }
@@ -152,24 +213,25 @@ mat-form-field {
   color: red !important;
 }
 
-
+/* ===================================
+   SweetAlert2 Custom Styles
+=================================== */
 .swal2-actions {
   display: flex;
-  justify-content: space-between; /* Distribute the buttons evenly */
-  gap: 20px; /* Adjust the gap between the buttons */
+  justify-content: space-between;
+  gap: 20px;
 }
 
-.swal2-confirm, .swal2-cancel {
-  padding: 10px 20px; /* Adjust the padding for the buttons if necessary */
+.swal2-confirm,
+.swal2-cancel {
+  padding: 10px 20px;
 }
 
-
-// Style the success toast
 .toast-success {
   background-color: white !important;
   color: #4CAF50 !important;
 
   .toast-progress {
-    background-color: #4CAF50 !important; // green progress bar
+    background-color: #4CAF50 !important;
   }
 }
